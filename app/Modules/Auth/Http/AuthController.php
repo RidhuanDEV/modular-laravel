@@ -67,7 +67,7 @@ final class AuthController
 
     public function me(): JsonResponse
     {
-        $user = $this->actor->user();
+        $user = $this->actor->fresh();
 
         return Api::resource(
             new CurrentUserResource(
